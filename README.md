@@ -88,4 +88,4 @@ baseURL: "http://localhost:8080/api"
 
 ## Related Repository
 
-- Backend (Java / Spring Boot / JPA / MySQL): `https://github.com/parmodsheoran/<your-backend-repo-name>`
+- Backend (Java / Spring Boot / JPA / MySQL): `https://github.com/mayanksoni1101/`
