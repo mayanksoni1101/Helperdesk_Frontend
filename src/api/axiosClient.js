@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:8080/api",
+    baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api",,
     headers: { "Content-Type": "application/json" },
     // Accept 2xx responses AND 302 (HttpStatus.FOUND) from this backend
     validateStatus: (status) => (status >= 200 && status < 300) || status === 302,
