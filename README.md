@@ -1,50 +1,53 @@
-# Helpdesk & Ticket Management System (Frontend)
 
-A React + Vite frontend for the **Helpdesk & Ticket Management System**, designed to consume a Spring Boot REST API for managing users, support teams, categories, tickets, and ticket comments.
+# Helpdesk & Ticket Management System – Frontend
+
+A React-based frontend for a full-stack Helpdesk & Ticket Management System. It connects with a Spring Boot REST API to manage users, support teams, categories, tickets, and comments.
 
 ## Features
 
-- **Tickets Dashboard**
-  - Summary KPI cards (Showing, Open, In Progress, Resolved / Closed)
-  - Server-side filtering by **Status** (`OPEN`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `CLOSED`) and **Priority** (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`) via `/api/tickets/filter`
-  - Pagination support and ticket deletion with error handling
-- **Create Ticket**
-  - Form populated dynamically with live Categories and Users from the backend
-- **Ticket Detail View**
-  - Update ticket status and assign tickets to support agents
-  - View, add, and delete comments on each ticket
-- **Admin Panel**
-  - Tabbed CRUD interface for managing **Users**, **Teams**, and **Categories**
-  - Confirmation prompts and clear error banners for foreign key constraints
+### Ticket Dashboard
+- Dashboard summary cards.
+- Filter tickets by status and priority.
+- Pagination support.
+- Delete tickets with error handling.
 
-## Tech Stack
+### Ticket Management
+- Create tickets using dynamically loaded categories and users.
+- View ticket details.
+- Update ticket status.
+- Assign tickets to support agents.
+- Add, view, and delete comments.
 
-- **React** & **Vite**
-- **Axios** (configured with `ApiResponse` unwrapping and error extraction)
-- **React Router DOM**
-- **CSS3** (responsive grid & card layout)
+### Admin Panel
+- Manage users.
+- Manage support teams.
+- Manage categories.
+- CRUD operations with confirmation and error handling.
+
+## Technology Stack
+
+**Frontend**
+- React 19
+- Vite 6
+- JavaScript
+- Axios
+- React Router DOM
+- CSS3
+
+**Backend**
+- Java 25
+- Spring Boot 4.x
+- Spring Data JPA
+- Hibernate
+- PostgreSQL
 
 ## Project Structure
 
 ```text
 src/
 ├── api/
-│   ├── axiosClient.js     # Axios instance, ApiResponse unwrapper & error helper
-│   ├── userApi.js
-│   ├── teamApi.js
-│   ├── categoryApi.js
-│   ├── ticketApi.js
-│   └── commentApi.js
 ├── components/
-│   ├── Navbar.jsx
-│   ├── StatusBadge.jsx
-│   ├── PriorityBadge.jsx
-│   └── ErrorBanner.jsx
 ├── pages/
-│   ├── Dashboard.jsx
-│   ├── CreateTicket.jsx
-│   ├── TicketDetail.jsx
-│   └── AdminPanel.jsx
 ├── App.jsx
 ├── main.jsx
 └── index.css
@@ -52,40 +55,59 @@ src/
 
 ## Prerequisites
 
-- **Node.js** (LTS recommended) and **npm**
-- Running **Spring Boot Helpdesk Backend** on `http://localhost:8080` with CORS enabled for `http://localhost:5173`
+- Node.js and npm
+- Spring Boot backend
+- PostgreSQL database
 
 ## Getting Started
 
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/parmodsheoran/helperdesk-frontend.git](https://github.com/parmodsheoran/helperdesk-frontend.git)
-   cd helperdesk-frontend
-   ```
+### 1. Clone the repository
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-   *(On Windows PowerShell with restricted execution policy, use `npm.cmd install`.)*
+```bash
+git clone https://github.com/mayanksoni1101/Helperdesk_Frontend.git
+cd Helperdesk_Frontend
+```
 
-3. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-   *(Or `npm.cmd run dev` on restricted PowerShell.)*
+### 2. Install dependencies
 
-4. **Open in browser**
-   Visit `http://localhost:5173`. Start by opening the **Admin Panel** to create a Team, Category, and User before creating tickets.
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+### 4. Start the frontend
+
+```bash
+npm run dev
+```
+
+Open:
+
+http://localhost:5173
+
+Make sure the Spring Boot backend is running and CORS allows requests from the frontend origin.
 
 ## API Configuration
 
-The Axios base URL is configured in `src/api/axiosClient.js`:
+The Axios instance uses the environment variable:
 
 ```javascript
-baseURL: "http://localhost:8080/api"
+baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api"
 ```
 
 ## Related Repository
 
-- Backend (Java / Spring Boot / JPA / MySQL): `https://github.com/mayanksoni1101/HelperdeskAndTicketManagementSystem`
+**Backend Repository:**
+
+https://github.com/mayanksoni1101/HelperdeskAndTicketManagementSystem
+
+## Project Status
+
+Frontend and backend development completed for the currently implemented features. Authentication and authorization can be considered future enhancements.
